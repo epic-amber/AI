@@ -1,0 +1,110 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ========== Modern Premium Dark Theme – Design Tokens ========== */
+:root {
+  /* Background & surfaces */
+  --bg:              #070A12;
+  --bg-secondary:    #0B1020;
+  --surface-card:    #0F172A;
+  --surface-hover:   #16213A;
+
+  /* Legacy aliases for gradual migration */
+  --s1: var(--surface-card);
+  --s2: var(--bg-secondary);
+  --s3: var(--surface-hover);
+
+  /* Borders */
+  --bd:              rgba(148, 163, 184, 0.15);
+  --bd-strong:       rgba(148, 163, 184, 0.28);
+
+  /* Text */
+  --tx:              #F1F5FF;
+  --tx-secondary:    #B8C4E0;
+  --tx-muted:        #7C8BAA;
+  --tx-disabled:     #52607A;
+  --mu:              var(--tx-muted);
+  --mu2:             #1E293B;
+
+  /* Accent & interactive (no neon cyan) */
+  --ac:              #2563EB;
+  --ac-hover:        #1D4ED8;
+  --ac-glow:         #60A5FA;
+  --focus-ring:      rgba(96, 165, 250, 0.55);
+
+  /* Status */
+  --success:         #22C55E;
+  --warning:         #F59E0B;
+  --danger:          #EF4444;
+
+  /* Typography */
+  --fd:              'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fm:              'JetBrains Mono', monospace;
+  --fz-body:         14px;
+  --fz-min:          12px;
+  --fz-h3:           18px;
+  --fz-h2:           22px;
+  --fz-h1:           28px;
+  --lh:              1.5;
+  --fw-normal:       400;
+  --fw-medium:       500;
+  --fw-semibold:     600;
+
+  /* Radii & shadows */
+  --radius-card:     12px;
+  --radius-card-lg:  16px;
+  --radius-btn:      8px;
+  --radius-input:    8px;
+  --shadow-card:      0 4px 24px rgba(29, 78, 216, 0.08);
+  --shadow-card-hover: 0 8px 32px rgba(29, 78, 216, 0.12);
+
+  /* Health / status (map to design system) */
+  --healthy-text:    var(--success);
+  --healthy-bg:       rgba(34, 197, 94, 0.12);
+  --healthy-border:  rgba(34, 197, 94, 0.28);
+  --warning-text:    var(--warning);
+  --warning-bg:      rgba(245, 158, 11, 0.12);
+  --warning-border:  rgba(245, 158, 11, 0.28);
+  --critical-text:   var(--danger);
+  --critical-bg:     rgba(239, 68, 68, 0.12);
+  --critical-border: rgba(239, 68, 68, 0.28);
+}
+
+/* ========== Base layout – layered blue–white glow ========== */
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--fd);
+  font-size: var(--fz-body);
+  line-height: var(--lh);
+  color: var(--tx);
+  background: radial-gradient(circle at 50% 20%, rgba(96, 165, 250, 0.35), transparent 55%),
+              radial-gradient(circle at 15% 80%, rgba(29, 78, 216, 0.25), transparent 60%),
+              linear-gradient(180deg, #070A12 0%, #0B1020 100%);
+  background-attachment: fixed;
+}
+
+/* Base font size; components use min 12px per design guide */
+body {
+  font-size: var(--fz-body);
+}
+
+/* Utility animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.3; transform: scale(0.7); }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.nav-tab:hover {
+  color: var(--tx) !important;
+  background: var(--surface-hover) !important;
+}
