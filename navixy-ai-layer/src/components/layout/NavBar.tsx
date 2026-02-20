@@ -30,25 +30,12 @@ export const NavBar: FC<NavBarProps> = ({ activeTab, onTabChange }) => (
       padding: '0 20px',
     }}
   >
-    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+    <div style={{ display: 'flex', alignItems: 'center' }}>
       <img
         src="/logo.svg"
         alt="Navixy AI"
         style={{ height: 28, width: 'auto', display: 'block' }}
       />
-      <span
-        style={{
-          fontFamily: 'var(--fm)',
-          fontSize: 12,
-          fontWeight: 600,
-          color: 'var(--ac-glow)',
-          border: '1px solid var(--ac)',
-          padding: '4px 8px',
-          borderRadius: 10,
-        }}
-      >
-        AI LAYER
-      </span>
     </div>
 
     <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>

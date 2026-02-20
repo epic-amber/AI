@@ -19,7 +19,7 @@ export const GradientInputBox: FC<GradientInputBoxProps> = ({
   };
 
   return (
-    <form onSubmit={handleSubmit} style={{ width: '100%', maxWidth: 480 }}>
+    <form onSubmit={handleSubmit} style={{ width: '100%' }}>
       <div
         style={{
           display: 'flex',

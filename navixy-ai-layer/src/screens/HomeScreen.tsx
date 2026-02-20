@@ -25,7 +25,7 @@ export const HomeScreen: FC<HomeScreenProps> = ({ text, onTextChange, onSubmit }
     }}
   >
     <div style={{ textAlign: 'center', marginBottom: 32 }}>
-      <h1 style={{ fontSize: 'var(--fz-h1)', fontWeight: 600, marginBottom: 12, lineHeight: 1.3 }}>
+      <h1 style={{ fontSize: 48, fontWeight: 600, marginBottom: 12, lineHeight: 1.15 }}>
         <span
           style={{
             background: 'linear-gradient(135deg, var(--ac-glow), var(--ac))',
@@ -44,13 +44,15 @@ export const HomeScreen: FC<HomeScreenProps> = ({ text, onTextChange, onSubmit }
       </p>
     </div>
 
-    <GradientInputBox
-      value={text}
-      onChange={onTextChange}
-      onSubmit={() => onSubmit({ text })}
-    />
+    <div style={{ width: '100%', maxWidth: 560, marginBottom: 28 }}>
+      <GradientInputBox
+        value={text}
+        onChange={onTextChange}
+        onSubmit={() => onSubmit({ text })}
+      />
+    </div>
 
-    <div style={{ marginTop: 28, width: '100%', maxWidth: 560 }}>
+    <div style={{ width: '100%', maxWidth: 560 }}>
       <div style={{ fontFamily: 'var(--fd)', fontSize: 12, color: 'var(--tx-muted)', marginBottom: 12, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
         Or try a capability
       </div>
